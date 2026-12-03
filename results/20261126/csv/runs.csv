@@ -1,0 +1,22 @@
+attempt,log_id,source_csv,run_timestamp,combos,degradations,levels,metrics,pythonhashseed,process_voids_version,skipalignments_version
+r1,rtfm,regroup_rtfm_20261125-144444.csv,2026-11-25T14:47:44,toothpaste_noise10,trace;activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r1,rtfm,regroup_rtfm_allmetrics_20261126-151352.csv,2026-11-26T15:30:54,toothpaste_noise10,activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4;voidmass_deficit2_lower;voidmass_deficit2_upper;voidmass_movecount2;voidmass_movecount2_bound;voidmass_process2_lower;voidmass_process2_upper;alignment_coverage_pn3_lower;alignment_coverage_pn3_upper;voidsat2,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r1,bpic2020_rfp,regroup_bpic2020_rfp_20261125-143204.csv,2026-11-25T14:34:37,toothpaste_noise10,trace;activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r1,bpic2020_rfp,regroup_bpic2020_rfp_allmetrics_20261125-144920.csv,2026-11-25T14:56:28,toothpaste_noise10,trace;activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4;voidmass_deficit2_lower;voidmass_deficit2_upper;voidmass_movecount2;voidmass_movecount2_bound;voidmass_process2_lower;voidmass_process2_upper;alignment_coverage_pn3_lower;alignment_coverage_pn3_upper;voidsat2,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r1,bpi2013_closed_problems,regroup_bpi2013_closed_problems_20261125-143709.csv,2026-11-25T14:44:29,toothpaste_noise10,trace;activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r1,bpi2013_closed_problems,regroup_bpi2013_allmetrics_20261126-153326.csv,2026-11-26T15:56:48,toothpaste_noise10,activity_frequency_gradual,0.0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9,weight_voidage;skipprob;matchprob;salign_coverage;voidsalign4;voidmass_deficit2_lower;voidmass_deficit2_upper;voidmass_movecount2;voidmass_movecount2_bound;voidmass_process2_lower;voidmass_process2_upper;alignment_coverage_pn3_lower;alignment_coverage_pn3_upper;voidsat2,unset,0.5.3 (git 322136df0ca2),0.3.0 (git unknown)
+r2,bpic2020_rfp,bpic2020_rfp_0.csv,,,,,,,,
+r2,bpi2013_closed_problems,bpi2013_closed_problems_0.csv,,,,,,,,
+r2,partial_sequence,partial_sequence_0.csv,,,,,,,,
+r2,payment_approval,payment_approval_0.csv,,,,,,,,
+r2,payment_partial,payment_partial_0.csv,,,,,,,,
+r2,rtfm,rtfm_0.csv,,,,,,,,
+r2,claims,claims_1.csv,,,,,,,,
+r3,bpic2020_rfp,bpic2020_rfp_0.csv,,,,,,,,
+r3,bpi2013_closed_problems,bpi2013_closed_problems_0.csv,,,,,,,,
+r3,partial_sequence,partial_sequence_0.csv,,,,,,,,
+r3,payment_approval,payment_approval_0.csv,,,,,,,,
+r3,payment_partial,payment_partial_0.csv,,,,,,,,
+r3,rtfm,rtfm_0.csv,,,,,,,,
+r3,claims,claims_1.csv,,,,,,,,
+r4,rtfm,rtfm_0.csv,,,,,,,,

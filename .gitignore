@@ -13,3 +13,6 @@ logs/
 labnotes.md
 # this machine's settings - see pvoid.example.toml
 pvoid.toml
+# a snapshot's raw attempt directories; the composed csv/, plots/ and
+# manifest.json beside them are what the repo carries
+results/*/r[0-9]*/
