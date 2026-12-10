@@ -11,7 +11,7 @@ For that case the implementation says it cannot arise. Two model-side
 moves are independent only where both orderings of the model path are in
 the skip language, which for a process tree means their lowest common
 ancestor is an And and they descend through different branches of it
-(process_voids.normal_form). Two moves in different traversals of one
+(lab.normal_form). Two moves in different traversals of one
 loop have that loop as their lowest common ancestor, and a Loop is not an
 And, so no transposition crosses a traversal boundary. On that reading
 the hypothesis holds for model-side moves - with the caveat in

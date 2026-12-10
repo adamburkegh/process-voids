@@ -38,6 +38,10 @@ corresponds to the ICPM2027 camera-ready paper.
 * `salign_coverage`, `alignment_coverage_pn3_lower` and
   `alignment_coverage_pn3_upper` are retired with no replacement.
   None of the three is reported in the paper.
+* `docs/DESIGN.md` names a metric family by its stem and leaves the registry
+  to say which version is current, so a new id doesn't date the prose. A
+  drift test in `tests/lab/test_metric_registry.py` holds it to that. Stale
+  ids, and caveats that 0.5.2 and the retirements above closed, are gone.
 
 ### Added
 

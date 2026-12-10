@@ -1,7 +1,6 @@
 # Design of process-voids
 
-*Maintained by the house critic. This document distils the ideas the code and
-experiments rest on, and gives guidance to anyone, human or bot, working here.
+*This document distils the ideas the code and experiments rest on, and gives guidance to anyone, human or bot, working here.
 Where this document and executable code disagree, the code is authoritative,
 and one of them needs fixing.*
 
@@ -94,8 +93,8 @@ The current set is three metrics that read different evidence. Each is a
 potential headline, and which one leads depends on the question being asked.
 There is no universal void metric.
 
-- `voidsalign3` reads subprocess structure, over skip alignments.
-- `voidsat2` reads elapsed time, over skip alignments and the log's
+- `voidsalign` reads subprocess structure, over skip alignments.
+- `voidsat` reads elapsed time, over skip alignments and the log's
   timestamps.
 - `voidmass_process_lower`/`_upper` read deviation across the whole process,
   from classical alignments, and by definition decompose over any cut of the
@@ -108,7 +107,9 @@ all, so absence is counted once, by the match probability. A mass averaged
 over unobserved executions as well counts it twice; see open question 1.
 
 The roster itself, with each metric's status, is in the registry. It isn't
-copied here.
+copied here. This document names a metric by its stem and leaves the registry
+to say which version is current: read `voidsalign` as the family, not as the
+first version, whose id the stem is also overloaded to be.
 
 ## 4. What a void metric must do
 
@@ -118,11 +119,11 @@ that rule for its own criterion.
 
 | Criterion | Meaning | Where it's exercised |
 |---|---|---|
-| Responsiveness | Rises monotonically as a mandatory subprocess is degraded | Dose-response runs of `exp_disco_degrade` |
+| Responsiveness | Rises monotonically as a mandatory subprocess is degraded | Dose-response runs of `lab.run` |
 | Specificity | No response to ablating an optional subprocess, or to thinning the log (fewer cases, same proportions) | Claims fixture `appeal_seq`; trace-wise degradation |
 | Size sensitivity | A missing subprocess of eight activities outweighs one of two | `SizeSensitivityTest` in `test_voidmass.py` |
 | Extremes | Zero when nothing is missing, maximal when the subprocess is always missing; each metric declares its promise as a registry `scale` | `tests/lab/test_metric_extremes.py`, with today's exceptions pinned in `KNOWN_FAILURES` |
-| Decomposability (desirable) | The root value can be explained from its parts: a sum over any antichain cut, or a stated weighted average | A `hypothesis` property test of Lemma [Additivity] for `voidmass_process`; repeated leaf labels are pinned as an exception until moves are attributed by leaf |
+| Decomposability (desirable) | The root value can be explained from its parts: a sum over any antichain cut, or a stated weighted average | A `hypothesis` property test of Lemma [Additivity] for `voidmass_process` |
 | Honesty under failure | Timeouts produce provable bounds, not guesses or crashes | `_lower`/`_upper` columns, `timed_out_weight` |
 | Interpretable units | A reader can say what 0.25 means (a share of expected moves, of elapsed time, ...) | Registry descriptions |
 | Cost | Runs on logs the size of Road Traffic Fines inside a sweep | Per-cell timing in run logs |
@@ -148,8 +149,8 @@ that rule for its own criterion.
   skip is an execution of the lumped node and its ancestors only, per
   Definition [Executions]: a descendant beneath it has no execution there, so
   both factors of a skip probability times mass metric count the same traces.
-  Classical Petri-net alignments feed voidmass and `alignment_coverage_pn2`,
-  because they name every missing activity. Classical alignments are
+  Classical Petri-net alignments feed the voidmass metrics, because they name
+  every missing activity. Classical alignments are
   translated into the skip-alignment path shape, so a single execution and
   averaging implementation serves both.
 - **Experiment design.** For each (log, discovery combo), a reference model
@@ -210,12 +211,11 @@ that rule for its own criterion.
 These are unresolved. They're listed so that nobody mistakes the current code
 for a decision.
 
-1. **Where the product-form double count remains.** `voidsalign3`,
-   `voidsat2` and Coverage by Alignment Correspondence
-   (`alignment_coverage_pn2`) condition their masses on observation, so
-   absence is counted once. `salign_coverage` and `exp_voidmass`'s `voidage_*`
-   family still count it twice, and are pinned in the extremes test's
-   `KNOWN_FAILURES`. Condition them the same way, or retire them.
+1. **Where the product-form double count remains.** `voidsalign` and
+   `voidsat` condition their masses on observation, so absence is counted
+   once. The voidage columns in `exp_voidmass` still count it twice, and are
+   pinned in the extremes test's `KNOWN_FAILURES`. Condition them the same
+   way, or retire them.
 2. **How should time be divided among moves?** Each interval between recorded
    events is shared equally among the moves that precede the event closing
    it. Silent moves take a share, as deviations like any other, although

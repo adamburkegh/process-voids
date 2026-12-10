@@ -5,7 +5,7 @@ precedence is reversed.
 skip-alignments returns one representative of each class of transposable
 alignments, ordered log, then synchronous, then skip. Every optimal
 alignment reachable by transposing INDEPENDENT adjacent moves
-(process_voids.normal_form) is equally valid, so the precedence is a
+(lab.normal_form) is equally valid, so the precedence is a
 choice the implementation makes rather than something the evidence
 decides. This reorders each returned alignment to the reverse precedence
 and rescores, which answers whether a metric depends on that choice.

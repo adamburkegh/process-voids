@@ -1,6 +1,8 @@
 import ast
 import inspect
+import re
 import unittest
+from pathlib import Path
 
 import lab.metric_registry as metric_registry_module
 from lab.exp_disco_degrade import (
@@ -182,6 +184,54 @@ class NoDuplicateKeysTest(unittest.TestCase):
         duplicates = {k for k in keys if k in seen or seen.add(k)}
         self.assertEqual(duplicates, set(),
                           f'duplicate key(s) in METRICS: {sorted(duplicates)}')
+
+
+DESIGN_DOC = Path(__file__).resolve().parents[2] / 'docs' / 'DESIGN.md'
+
+VERSIONED_ID = re.compile(r'\d+(_lower|_upper|_bound)?$')
+
+
+def _versioned_names():
+    """
+    Version-numbered ids, plus the family name a bound pair shares:
+    `alignment_coverage_pn2` is never an id of its own, only the
+    `_lower` and `_upper` columns are, but prose naming it has still
+    named a version.
+    """
+    names = set()
+    for metric_id in METRICS:
+        if not VERSIONED_ID.search(metric_id):
+            continue
+        names.add(metric_id)
+        names.add(re.sub(r'_(lower|upper|bound)$', '', metric_id))
+    return sorted(names)
+
+
+def _stem(metric_id):
+    return re.sub(r'\d+(?=(_lower|_upper|_bound)?$)', '', metric_id)
+
+
+class DesignDocVersionTest(unittest.TestCase):
+    """
+    docs/DESIGN.md names metric families by their unversioned stem, and
+    leaves the registry to say which version is current. Ids are
+    append-only and version-numbered, so prose naming a version goes
+    stale the next time a definition changes - which is what happened to
+    four lines of that document between 0.5.1 and 0.5.3.
+    """
+
+    def test_registry_has_versioned_ids(self):
+        self.assertTrue(_versioned_names(),
+                        'no version-numbered ids, so the check below is vacuous')
+
+    def test_design_doc_names_no_versioned_id(self):
+        text = DESIGN_DOC.read_text(encoding='utf-8')
+        found = {i: _stem(i) for i in _versioned_names()
+                 if re.search(re.escape(i) + r'(?!\w)', text)}
+        self.assertEqual(
+            {}, found,
+            f'{DESIGN_DOC.name} names versioned metric id(s); use the stem: '
+            + ', '.join(f'{i} -> {s}' for i, s in sorted(found.items())))
 
 
 if __name__ == '__main__':

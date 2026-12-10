@@ -1,5 +1,5 @@
 '''
-process_voids.normal_form: which adjacent moves of a skip alignment may
+lab.normal_form: which adjacent moves of a skip alignment may
 be transposed, and reordering one to a chosen precedence.
 
 The independence table (Brief, normal-form order invariance; derived
