@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## [0.5.3] - 2026-12-10
 
 Void by skip alignment bug fix. Executions were being grouped without being
 treated as a loose sequence per the formal definition of executions. The new 
