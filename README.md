@@ -5,9 +5,9 @@ Background and motivation can be found in [this blog post](https://adamburkeware
 
 _Burke, A., Wynn, M.T. (2025). Process Voids: Data Science Without Data. Talk. Australian Data Science Network 2025._
 
-The following related paper is under review:
+The following related paper is in press:
 
-_Burke, A., Wynn, M.T. (2026). Measuring Process Voids Using Skip Alignments. In review._
+_Burke, A., Wynn, M.T. (2026). Measuring Process Voids Using Skip Alignments. ICPM2027. In press._
 
 
 ## Building and Running
